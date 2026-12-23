@@ -1,24 +1,21 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-
-    <title>GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter</title>
+<title>GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter</title>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="HandheldFriendly" content="True" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="preload" as="style" href="/assets/built/screen.css?v=FnB2fxM57KctsQub" />
-    <link rel="preload" as="script" href="/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
-
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=FnB2fxM57KctsQub" />
+    <link rel="preload" as="style" href="/assets/built/screen.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css" />
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css" />
+    <link rel="stylesheet" type="text/css" href="/css/sparkroot.css" />
+    <style>:root {--ghost-accent-color:#1e2936;}</style>
 
     <meta name="description" content="GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.">
     <link rel="icon" href="/content/images/size/w256h256/2026/02/ChatGPT-Image-28.-Feb.-2026--21_39_58.png" type="image/png">
     <link rel="canonical" href="https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="referrer" content="no-referrer-when-downgrade">
-    
+
     <meta property="og:site_name" content="sparkroot.de">
     <meta property="og:type" content="article">
     <meta property="og:title" content="GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter">
@@ -29,62 +26,14 @@
     <meta property="article:modified_time" content="2026-10-12T07:49:12.000Z">
     <meta property="article:tag" content="GoodWe">
     <meta property="article:tag" content="evcc">
-    
-    <meta property="article:publisher" content="https://www.facebook.com/ghost">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter">
     <meta name="twitter:description" content="GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.">
-    <meta name="twitter:url" content="https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/">
     <meta name="twitter:image" content="https://sparkroot.de/content/images/size/w1200/2026/09/PXL_20260903_205841782.jpg">
-    <meta name="twitter:label1" content="Written by">
-    <meta name="twitter:data1" content="Daniel K.">
-    <meta name="twitter:label2" content="Filed under">
-    <meta name="twitter:data2" content="GoodWe, evcc">
-    <meta name="twitter:site" content="@ghost">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="675">
-    
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "publisher": {
-        "@type": "Organization",
-        "name": "sparkroot.de",
-        "url": "https://sparkroot.de/",
-        "logo": {
-            "@type": "ImageObject",
-            "url": "https://sparkroot.de/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png"
-        }
-    },
-    "author": {
-        "@type": "Person",
-        "name": "Daniel K.",
-        "url": "https://sparkroot.de/author/daniel/",
-        "sameAs": []
-    },
-    "headline": "GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter",
-    "url": "https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/",
-    "datePublished": "2026-09-03T20:57:36.000Z",
-    "dateModified": "2026-10-12T07:49:12.000Z",
-    "image": {
-        "@type": "ImageObject",
-        "url": "https://sparkroot.de/content/images/size/w1200/2026/09/PXL_20260903_205841782.jpg",
-        "width": 1200,
-        "height": 675
-    },
-    "keywords": "GoodWe, evcc",
-    "description": "GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.",
-    "mainEntityOfPage": "https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/"
-}
-    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","author":{"@type":"Person","name":"Daniel K.","url":"https://sparkroot.de/author/daniel/"},"dateModified":"2026-10-12T07:49:12.000Z","datePublished":"2026-09-03T20:57:36.000Z","description":"GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.","headline":"GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter","image":"https://sparkroot.de/content/images/size/w1200/2026/09/PXL_20260903_205841782.jpg","keywords":"GoodWe, evcc","mainEntityOfPage":"https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://sparkroot.de/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png"},"name":"sparkroot.de","url":"https://sparkroot.de/"},"url":"https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/"}</script>
 
-    <meta name="generator" content="Ghost 6.85">
+    <meta name="generator" content="Hugo 0.173.0">
     <link rel="alternate" type="application/rss+xml" title="sparkroot.de" href="https://sparkroot.de/rss/">
-    
-    <script defer src="/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN"></script>
-    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=cxfuODurji2bBYMs">
-    <style>:root {--ghost-accent-color:#1e2936;}</style>
 
 </head>
 <body class="post-template tag-goodwe tag-evcc is-head-left-logo has-cover">
@@ -94,34 +43,31 @@
         <div class="gh-head-inner inner">
             <div class="gh-head-brand">
                 <a class="gh-head-logo" href="/">
-                        <img src="/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png" alt="sparkroot.de">
+                    <img src="/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png" alt="sparkroot.de">
                 </a>
-                <button class="gh-burger" aria-label="Main Menu"></button>
+                <button class="gh-burger" aria-label="Menü"></button>
             </div>
 
             <nav class="gh-head-menu">
                 <ul class="nav">
-    <li class="nav-home"><a href="/">Home</a></li>
-    <li class="nav-about"><a href="/about/">About</a></li>
-</ul>
-
+                    <li class="nav-home"><a href="/">Home</a></li>
+                    <li class="nav-about"><a href="/about/">About</a></li>
+                </ul>
             </nav>
 
             <div class="gh-head-actions">
-                        </div>
+                <button class="gh-search gh-icon-btn" aria-label="Diese Website durchsuchen" data-sr-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+</button>
+            </div>
         </div>
     </header>
 
     <div class="site-content">
         
-
-
-
 <main id="site-main" class="site-main">
-<article class="article post tag-goodwe tag-evcc ">
+<article class="article post tag-goodwe tag-evcc">
 
     <header class="article-header gh-canvas">
-
         <div class="article-tag post-card-tags">
                 <span class="post-card-primary-tag">
                     <a href="/tag/goodwe/">GoodWe</a>
@@ -129,50 +75,41 @@
         </div>
 
         <h1 class="article-title">GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter</h1>
-
             <p class="article-excerpt">GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.</p>
 
         <div class="article-byline">
         <section class="article-byline-content">
-
             <ul class="author-list instapaper_ignore">
                 <li class="author-list-item">
-                    <a href="/author/daniel/" class="author-avatar author-profile-image" aria-label="Read more of Daniel K."><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="M3.513 18.998C4.749 15.504 8.082 13 12 13s7.251 2.504 8.487 5.998C18.47 21.442 15.417 23 12 23s-6.47-1.558-8.487-4.002zM12 12c2.21 0 4-2.79 4-5s-1.79-4-4-4-4 1.79-4 4 1.79 5 4 5z" fill="#FFF"/></g></svg>
+                    <a href="/author/daniel/" class="author-avatar author-profile-image" aria-label="Mehr von Daniel K."><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="M3.513 18.998C4.749 15.504 8.082 13 12 13s7.251 2.504 8.487 5.998C18.47 21.442 15.417 23 12 23s-6.47-1.558-8.487-4.002zM12 12c2.21 0 4-2.79 4-5s-1.79-4-4-4-4 1.79-4 4 1.79 5 4 5z" fill="#FFF"/></g></svg>
 </a>
                 </li>
             </ul>
-
             <div class="article-byline-meta">
                 <h4 class="author-name"><a href="/author/daniel/">Daniel K.</a></h4>
                 <div class="byline-meta-content">
                     <time class="byline-meta-date" datetime="2026-09-03">03 Sep. 2026</time>
-                        <span class="byline-reading-time"><span class="bull">&bull;</span> 7 Min. Lesezeit</span>
+                    <span class="byline-reading-time"><span class="bull">&bull;</span> 7 Min. Lesezeit</span>
                 </div>
             </div>
-
         </section>
-        <a href="#/share" class="gh-button gh-button-share">Teilen</a>
+        <a href="https://sparkroot.de/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/" class="gh-button gh-button-share" data-sr-share>Teilen</a>
         </div>
-
             <figure class="article-image">
-                <img
-                    class="gh-feature-image"
-                    srcset="/content/images/size/w300/2026/09/PXL_20260903_205841782.jpg 300w,
-                            /content/images/size/w600/2026/09/PXL_20260903_205841782.jpg 600w,
-                            /content/images/size/w1000/2026/09/PXL_20260903_205841782.jpg 1000w,
-                            /content/images/size/w2000/2026/09/PXL_20260903_205841782.jpg 2000w"
-                    sizes="(min-width: 1400px) 1400px, 92vw"
-                    src="/content/images/size/w2000/2026/09/PXL_20260903_205841782.jpg"
-                    alt="GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter"
-                    fetchpriority="high"
-                    loading="eager"
-                />
+                <img class="gh-feature-image"
+    srcset="/content/images/size/w300/2026/09/PXL_20260903_205841782.jpg 300w, /content/images/size/w600/2026/09/PXL_20260903_205841782.jpg 600w, /content/images/size/w1000/2026/09/PXL_20260903_205841782.jpg 1000w, /content/images/size/w2000/2026/09/PXL_20260903_205841782.jpg 2000w"
+    sizes="(min-width: 1400px) 1400px, 92vw"
+    src="/content/images/size/w2000/2026/09/PXL_20260903_205841782.jpg"
+    alt="GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter"
+    fetchpriority="high"
+    loading="eager"
+/>
+
                     <figcaption><span style="white-space:pre-wrap">Test mit USB auf RS485 Konverter und evcc</span></figcaption>
             </figure>
-
     </header>
 
-    <section class="gh-content gh-canvas">
+    <section class="gh-content gh-canvas" data-pagefind-body>
         <p><strong>Update 12.10.2026:</strong> Die Batterieleistung in Register <code>0x0547</code> hat bei meinem Gerät entgegen der Protokollbeschreibung kein Vorzeichen. Was das bedeutet und wie ich es löse, steht im Abschnitt „Batterieleistung: Vorsicht beim Vorzeichen“.</p><h2 id="einleitung">Einleitung</h2><p>Ich wollte meinen <strong>GoodWe GW5048D-ES</strong> mit [evcc] verbinden, um die Messwerte des Wechselrichters lokal für Energiemanagement und später auch für PV-Überschussladen verwenden zu können.</p><p>Dabei bin ich zunächst über die üblichen GoodWe-Modbus-Register gestolpert: Der Wechselrichter antwortete zwar grundsätzlich auf Modbus-Anfragen, aber die Registerbereiche, die von der üblichen <code>goodwe-hybrid</code>-Integration verwendet werden, passten bei meinem Gerät nicht.</p><p>Nach einigen Tests ergab sich schließlich ein deutlich besseres Bild:</p><p><strong>Der GW5048D-ES kann lokal über RS485 und Modbus RTU ausgelesen werden.</strong></p><p>Zusätzlich funktioniert bei diesem Gerät auch das GoodWe-interne <strong>AA55-Protokoll</strong>. Für die aktuelle Lösung ist Modbus RTU allerdings der deutlich interessantere Weg, weil GoodWe dafür einen eigenen ES-Registerbereich dokumentiert.</p><p>Getestet wurde das Ganze mit:</p><ul><li>GoodWe <strong>GW5048D-ES</strong></li><li>Firmware <strong>2121C</strong></li><li>RS485</li><li>Slave-ID <strong>247</strong></li><li><strong>9600 Baud, 8N1</strong></li><li>USB-RS485-Adapter unter Windows</li><li>evcc <strong>0.315.0</strong></li><li>MQTT als Schnittstelle zwischen eigener Bridge und evcc</li></ul><p>Die Kommunikation erfolgt dabei bewusst <strong>lokal</strong>. Ich verwende für die Messwerterfassung weder WLAN noch SEMS-Cloud.</p><hr><h2 id="warum-nicht-einfach-goodwe-hybrid-in-evcc">Warum nicht einfach <code>goodwe-hybrid</code> in evcc?</h2><p>Mein erster Versuch war die normale GoodWe-Hybrid-Konfiguration in evcc.</p><p>Das Ergebnis war ernüchternd: Einige Register konnten gelesen werden, andere nicht.</p><p>Unter anderem führten Abfragen in Bereichen wie <code>37000</code> oder <code>475xx</code> zu Modbus-Fehlern wie:</p><pre><code class="language-text">modbus: exception '2' (illegal data address)
 </code></pre><p>Damit war klar, dass die verwendete Registerzuordnung nicht zu meinem GW5048D-ES passte.</p><p>Das ist wichtig: Das bedeutet nicht, dass Modbus am Wechselrichter nicht funktioniert. Es bedeutet lediglich, dass <strong>die abgefragten Register für dieses Gerät bzw. diese Plattform nicht die richtigen sind</strong>.</p><hr><h1 id="rs485-anschluss-am-goodwe">RS485-Anschluss am GoodWe</h1><p>Am unteren Bereich des Wechselrichters befindet sich hinter einer Abdeckung mit der Beschriftung <strong>RS485</strong> eine RJ45-Buchse.</p><p>Ich habe dafür ein normales Netzwerkkabel verwendet, dieses aufgetrennt und zwei Adern auf meinen USB-RS485-Adapter geführt.</p><p>Bei meinem getesteten GW5048D-ES funktionieren:</p><ul><li>RJ45 Pin 1 → Orange/Weiß</li><li>RJ45 Pin 2 → Orange</li></ul><figure class="kg-card kg-image-card"><img src="/content/images/2026/09/image-3.png" class="kg-image" alt="" loading="lazy" width="1818" height="575" srcset="/content/images/size/w600/2026/09/image-3.png 600w, /content/images/size/w1000/2026/09/image-3.png 1000w, /content/images/size/w1600/2026/09/image-3.png 1600w, /content/images/2026/09/image-3.png 1818w" sizes="(min-width: 720px) 720px"></figure><p>Diese Zuordnung bezieht sich ausdrücklich auf <strong>meinen getesteten GW5048D-ES</strong>. Ich würde sie nicht pauschal auf andere GoodWe-Modelle oder andere Kommunikationsbuchsen übertragen.</p><p>Als USB-RS485-Adapter kommt ein <strong>Waveshare Industrial USB to RS485</strong> zum Einsatz.</p><p>Die Verbindung läuft mit:</p><pre><code class="language-text">9600 Baud
 8 Datenbits
@@ -302,38 +239,28 @@ Wechselrichtertemperatur
 </code></pre><p>Die Kommunikation erfolgt dabei vollständig lokal.</p><hr><h1 id="kein-wlan-und-keine-sems-cloud">Kein WLAN und keine SEMS-Cloud</h1><p>Für diese Lösung habe ich mich bewusst gegen die Abfrage über WLAN bzw. SEMS-Cloud entschieden.</p><p>Das hat bei mir einen praktischen Hintergrund: Bei meinen eigenen Versuchen mit der Abfrage über WLAN/Cloud kam es wiederholt dazu, dass der GoodWe seine komplette Cloud-Verbindung verlor. Das war für mich schlicht zu nervig.</p><p>Deshalb wollte ich die Messwerte unabhängig von der Cloud direkt am Wechselrichter auslesen.</p><p>Das hier beschriebene Verhalten ist meine persönliche Erfahrung und keine allgemeingültige Aussage über alle GoodWe-Firmwarestände oder WLAN-Module.</p><p>Für eine Regelung wie PV-Überschussladen ist eine lokale Messung außerdem grundsätzlich interessanter, weil keine Cloud-Verbindung zwischen Messwert und Regelung liegen muss.</p><hr><h1 id="und-funktioniert-damit-pv-%C3%BCberschussladen">Und funktioniert damit PV-Überschussladen?</h1><p>Die Messwertseite funktioniert.</p><p>evcc bekommt:</p><ul><li>PV-Leistung</li><li>Netzleistung</li><li>Batterie-Leistung</li><li>Batterie-SOC</li><li>Hausverbrauch</li></ul><p>Damit ist die Grundlage für PV-Überschussladen vorhanden.</p><p>Eine Wallbox habe ich aktuell allerdings noch nicht angeschlossen. <strong>Das eigentliche Überschussladen konnte ich deshalb mit diesem Setup noch nicht praktisch testen.</strong></p><p>Der aktuelle Stand ist also:</p><pre><code class="language-text">GoodWe → RS485 → Modbus RTU → MQTT → evcc
                          ✓
 </code></pre><p>und die Messwerte stehen in evcc zur Verfügung. Zur Richtung der Batterieleistung siehe den Abschnitt zum Vorzeichen weiter oben.</p><p>Der nächste praktische Schritt wäre die Kombination mit einer kompatiblen Wallbox und die Überprüfung der Regelung unter realen PV-Bedingungen.</p><hr><h1 id="fazit">Fazit</h1><p>Der wichtigste Punkt meiner Untersuchung war letztlich nicht AA55, sondern die Erkenntnis, dass der <strong>GW5048D-ES einen eigenen ES-Modbus-Registerbereich ab <code>0x0500</code> besitzt und diesen per normalem Modbus RTU / Function Code 03 ausliefert</strong>.</p><p>AA55 war auf dem Weg dorthin ein sehr hilfreicher alternativer Zugriff und hat gezeigt, dass die Running Data des Wechselrichters lokal verfügbar sind.</p><p>Für die dauerhafte Bridge ist der dokumentierte Modbus-RTU-Zugriff aber die sauberere Lösung:</p><ul><li>kein GoodWe-Cloud-Zugriff</li><li>kein WLAN erforderlich</li><li>kein zusätzlicher Smart Meter notwendig</li><li>direkte Registerwerte</li><li>SOC direkt verfügbar</li><li>Netzleistung direkt verfügbar</li><li>PV-Leistung direkt verfügbar</li><li>Batterieleistung direkt verfügbar (Richtung über den Batteriemodus, siehe oben)</li><li>MQTT als einfache Schnittstelle zu evcc</li></ul><p>Damit lässt sich der GW5048D-ES lokal und transparent in eine evcc-Installation integrieren.</p><hr><div class="kg-card kg-file-card"><a class="kg-file-card-container" href="/content/files/2026/09/Modbus.Protokoll.WR-1.pdf" title="Download" download=""><div class="kg-file-card-contents"><div class="kg-file-card-title">Modbus.Protokoll.WR</div><div class="kg-file-card-caption"></div><div class="kg-file-card-metadata"><div class="kg-file-card-filename">Modbus.Protokoll.WR.pdf</div><div class="kg-file-card-filesize">970 KB</div></div></div><div class="kg-file-card-icon"><svg viewBox="0 0 24 24"><defs><style>.a{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5px;}</style></defs><title>download-circle</title><polyline class="a" points="8.25 14.25 12 18 15.75 14.25"></polyline><line class="a" x1="12" y1="6.75" x2="12" y2="18"></line><circle class="a" cx="12" cy="12" r="11.25"></circle></svg></div></a></div><div class="kg-card kg-file-card"><a class="kg-file-card-container" href="/content/files/2026/09/goodwe_es_bridge-2.zip" title="Download" download=""><div class="kg-file-card-contents"><div class="kg-file-card-title">goodwe_es_bridge</div><div class="kg-file-card-caption">Überarbeitete Python-Bridge für den GoodWe GW5048D-ES</div><div class="kg-file-card-metadata"><div class="kg-file-card-filename">goodwe_es_bridge.zip</div><div class="kg-file-card-filesize">16 KB</div></div></div><div class="kg-file-card-icon"><svg viewBox="0 0 24 24"><defs><style>.a{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5px;}</style></defs><title>download-circle</title><polyline class="a" points="8.25 14.25 12 18 15.75 14.25"></polyline><line class="a" x1="12" y1="6.75" x2="12" y2="18"></line><circle class="a" cx="12" cy="12" r="11.25"></circle></svg></div></a></div>
-    </section>
 
+    </section>
 
 </article>
 </main>
 
-
-
-
             <aside class="read-more-wrap outer">
                 <div class="read-more inner">
-                        
-<article class="post-card post">
+                    <article class="post-card post tag-3d-druck tag-haushalt">
 
     <a class="post-card-image-link" href="/ersatzdeckel-fur-die-leonardo-glasflasche-warum-m40x3-nicht-dicht-wird/">
-
         <img class="post-card-image"
-            srcset="/content/images/size/w300/2026/11/leonardo-deckel-cover.webp 300w,
-                    /content/images/size/w600/2026/11/leonardo-deckel-cover.webp 600w,
-                    /content/images/size/w1000/2026/11/leonardo-deckel-cover.webp 1000w,
-                    /content/images/size/w2000/2026/11/leonardo-deckel-cover.webp 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2026/11/leonardo-deckel-cover.webp"
-            alt="3D-gedruckter Ersatzdeckel mit Öse auf einer Leonardo-Glasflasche"
-            loading="lazy"
-        />
-
+    srcset="/content/images/size/w300/2026/11/leonardo-deckel-cover.webp 300w, /content/images/size/w600/2026/11/leonardo-deckel-cover.webp 600w, /content/images/size/w1000/2026/11/leonardo-deckel-cover.webp 1000w, /content/images/size/w2000/2026/11/leonardo-deckel-cover.webp 2000w"
+    sizes="(max-width: 1000px) 400px, 800px"
+    src="/content/images/size/w600/2026/11/leonardo-deckel-cover.webp"
+    alt="3D-gedruckter Ersatzdeckel mit Öse auf einer Leonardo-Glasflasche"
+    loading="lazy"
+/>
 
     </a>
 
     <div class="post-card-content">
-
         <a class="post-card-content-link" href="/ersatzdeckel-fur-die-leonardo-glasflasche-warum-m40x3-nicht-dicht-wird/">
             <header class="post-card-header">
                 <div class="post-card-tags">
@@ -344,36 +271,27 @@ Wechselrichtertemperatur
             </header>
                 <div class="post-card-excerpt">Ein Ersatzdeckel aus dem 3D-Drucker war undicht. Der Grund: falsches Gewinde. So habe ich nachgemessen und einen dichten Deckel konstruiert, Download auf MakerWorld inklusive.</div>
         </a>
-
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-11-02">02 Nov. 2026</time>
-                <span class="post-card-meta-length">2 Min. Lesezeit</span>
+            <span class="post-card-meta-length">2 Min. Lesezeit</span>
         </footer>
-
     </div>
-
 </article>
-                        
-<article class="post-card post">
+
+                    <article class="post-card post">
 
     <a class="post-card-image-link" href="/familien-dashboard-mit-raspberry-pi-home-assistant/">
-
         <img class="post-card-image"
-            srcset="/content/images/size/w300/2026/03/familyDashboard-03-1.jpg 300w,
-                    /content/images/size/w600/2026/03/familyDashboard-03-1.jpg 600w,
-                    /content/images/size/w1000/2026/03/familyDashboard-03-1.jpg 1000w,
-                    /content/images/size/w2000/2026/03/familyDashboard-03-1.jpg 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2026/03/familyDashboard-03-1.jpg"
-            alt="🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr"
-            loading="lazy"
-        />
-
+    srcset="/content/images/size/w300/2026/03/familyDashboard-03-1.jpg 300w, /content/images/size/w600/2026/03/familyDashboard-03-1.jpg 600w, /content/images/size/w1000/2026/03/familyDashboard-03-1.jpg 1000w, /content/images/size/w2000/2026/03/familyDashboard-03-1.jpg 2000w"
+    sizes="(max-width: 1000px) 400px, 800px"
+    src="/content/images/size/w600/2026/03/familyDashboard-03-1.jpg"
+    alt="🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr"
+    loading="lazy"
+/>
 
     </a>
 
     <div class="post-card-content">
-
         <a class="post-card-content-link" href="/familien-dashboard-mit-raspberry-pi-home-assistant/">
             <header class="post-card-header">
                 <div class="post-card-tags">
@@ -388,36 +306,27 @@ Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel.
 
 Das Ganze läuft auf einem Raspberry</div>
         </a>
-
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-03-20">20 März 2026</time>
-                <span class="post-card-meta-length">3 Min. Lesezeit</span>
+            <span class="post-card-meta-length">3 Min. Lesezeit</span>
         </footer>
-
     </div>
-
 </article>
-                        
-<article class="post-card post">
+
+                    <article class="post-card post">
 
     <a class="post-card-image-link" href="/diy-arduino-metalldetektor-eigene-platine-150mm-coil-31-turns-wickelhilfe-step/">
-
         <img class="post-card-image"
-            srcset="/content/images/size/w300/2026/02/20250225-Arduino-Metal-Detector-1.png 300w,
-                    /content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png 600w,
-                    /content/images/size/w1000/2026/02/20250225-Arduino-Metal-Detector-1.png 1000w,
-                    /content/images/size/w2000/2026/02/20250225-Arduino-Metal-Detector-1.png 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png"
-            alt="DIY Metalldetektor"
-            loading="lazy"
-        />
-
+    srcset="/content/images/size/w300/2026/02/20250225-Arduino-Metal-Detector-1.png 300w, /content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png 600w, /content/images/size/w1000/2026/02/20250225-Arduino-Metal-Detector-1.png 1000w, /content/images/size/w2000/2026/02/20250225-Arduino-Metal-Detector-1.png 2000w"
+    sizes="(max-width: 1000px) 400px, 800px"
+    src="/content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png"
+    alt="DIY Metalldetektor"
+    loading="lazy"
+/>
 
     </a>
 
     <div class="post-card-content">
-
         <a class="post-card-content-link" href="/diy-arduino-metalldetektor-eigene-platine-150mm-coil-31-turns-wickelhilfe-step/">
             <header class="post-card-header">
                 <div class="post-card-tags">
@@ -432,18 +341,15 @@ Als Basis/Idee diente mir ein einfacher Ansatz mit LC-Oszillator und Arduino-Aus
 
 Der</div>
         </a>
-
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-02-28">28 Feb. 2026</time>
-                <span class="post-card-meta-length">2 Min. Lesezeit</span>
+            <span class="post-card-meta-length">2 Min. Lesezeit</span>
         </footer>
-
     </div>
-
 </article>
+
                 </div>
             </aside>
-
 
 
     </div>
@@ -452,27 +358,19 @@ Der</div>
         <div class="inner">
             <section class="copyright"><a href="/">sparkroot.de</a> &copy; 2026</section>
             <div class="site-footer-center">
-                <div class="site-footer-social-links">
-                        <a href="https://x.com/ghost" target="_blank" rel="noopener" aria-label="X">
-<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
-</svg>                        </a>
-                        <a href="https://www.facebook.com/ghost" target="_blank" rel="noopener" aria-label="Facebook">
-<svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M23.9981 11.9991C23.9981 5.37216 18.626 0 11.9991 0C5.37216 0 0 5.37216 0 11.9991C0 17.9882 4.38789 22.9522 10.1242 23.8524V15.4676H7.07758V11.9991H10.1242V9.35553C10.1242 6.34826 11.9156 4.68714 14.6564 4.68714C15.9692 4.68714 17.3424 4.92149 17.3424 4.92149V7.87439H15.8294C14.3388 7.87439 13.8739 8.79933 13.8739 9.74824V11.9991H17.2018L16.6698 15.4676H13.8739V23.8524C19.6103 22.9522 23.9981 17.9882 23.9981 11.9991Z"/></svg>                        </a>
-                </div>
                 <nav class="site-footer-nav">
                     <ul class="nav">
-    </ul>
-
+                        <li class="nav-rss"><a href="/rss/">RSS</a></li>
+                    </ul>
                 </nav>
             </div>
-            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Erstellt mit Ghost</a></div>
+            <div class="gh-powered-by"><a href="https://gohugo.io/" target="_blank" rel="noopener">Erstellt mit Hugo</a></div>
         </div>
     </footer>
 
 </div>
 
-    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="pswp__bg"></div>
 
     <div class="pswp__scroll-wrap">
@@ -513,9 +411,19 @@ Der</div>
         </div>
     </div>
 </div>
-<script src="/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
 
 
+<div class="sr-search-overlay" id="sr-search-overlay" hidden>
+    <div class="sr-search-box" role="dialog" aria-modal="true" aria-label="Suche">
+        <button class="sr-search-close" type="button" aria-label="Suche schließen">&times;</button>
+        <div id="sr-search"></div>
+    </div>
+</div>
 
+<script src="/assets/built/casper.js" defer></script>
+<script src="/public/cards.min.js" defer></script>
+<script src="/js/sparkroot.js" defer></script>
+
+<script data-goatcounter="https://stats.sparkroot.de/count" async src="/js/count.js"></script>
 </body>
 </html>

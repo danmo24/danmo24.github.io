@@ -1,91 +1,37 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-
-    <title>🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr</title>
+<title>🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr</title>
     <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="HandheldFriendly" content="True" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="preload" as="style" href="/assets/built/screen.css?v=FnB2fxM57KctsQub" />
-    <link rel="preload" as="script" href="/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" />
+    <link rel="preload" as="style" href="/assets/built/screen.css" />
+    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css" />
+    <link rel="stylesheet" type="text/css" href="/public/cards.min.css" />
+    <link rel="stylesheet" type="text/css" href="/css/sparkroot.css" />
+    <style>:root {--ghost-accent-color:#1e2936;}</style>
 
-    <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=FnB2fxM57KctsQub" />
-
+    <meta name="description" content="Kalender, Wetter, Kamera &amp; Fotos zentral im Blick Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch …">
     <link rel="icon" href="/content/images/size/w256h256/2026/02/ChatGPT-Image-28.-Feb.-2026--21_39_58.png" type="image/png">
     <link rel="canonical" href="https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/">
     <meta name="robots" content="max-image-preview:large">
-    <meta name="referrer" content="no-referrer-when-downgrade">
-    
+
     <meta property="og:site_name" content="sparkroot.de">
     <meta property="og:type" content="article">
     <meta property="og:title" content="🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr">
-    <meta property="og:description" content="Kalender, Wetter, Kamera &amp; Fotos zentral im Blick
-
-Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch Familienfotos blättert.
-
-Das Ganze läuft auf einem Raspberry Pi">
+    <meta property="og:description" content="Kalender, Wetter, Kamera &amp; Fotos zentral im Blick Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch …">
     <meta property="og:url" content="https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/">
     <meta property="og:image" content="https://sparkroot.de/content/images/size/w1200/2026/03/familyDashboard-03-1.jpg">
     <meta property="article:published_time" content="2026-03-20T20:51:08.000Z">
     <meta property="article:modified_time" content="2026-03-22T19:08:23.000Z">
-    <meta property="article:publisher" content="https://www.facebook.com/ghost">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr">
-    <meta name="twitter:description" content="Kalender, Wetter, Kamera &amp; Fotos zentral im Blick
-
-Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch Familienfotos blättert.
-
-Das Ganze läuft auf einem Raspberry Pi">
-    <meta name="twitter:url" content="https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/">
+    <meta name="twitter:description" content="Kalender, Wetter, Kamera &amp; Fotos zentral im Blick Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch …">
     <meta name="twitter:image" content="https://sparkroot.de/content/images/size/w1200/2026/03/familyDashboard-03-1.jpg">
-    <meta name="twitter:label1" content="Written by">
-    <meta name="twitter:data1" content="Daniel K.">
-    <meta name="twitter:site" content="@ghost">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="1055">
-    
-    <script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "publisher": {
-        "@type": "Organization",
-        "name": "sparkroot.de",
-        "url": "https://sparkroot.de/",
-        "logo": {
-            "@type": "ImageObject",
-            "url": "https://sparkroot.de/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png"
-        }
-    },
-    "author": {
-        "@type": "Person",
-        "name": "Daniel K.",
-        "url": "https://sparkroot.de/author/daniel/",
-        "sameAs": []
-    },
-    "headline": "🏠 Das perfekte Familien-Board für Termine, Wetter & mehr",
-    "url": "https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/",
-    "datePublished": "2026-03-20T20:51:08.000Z",
-    "dateModified": "2026-03-22T19:08:23.000Z",
-    "image": {
-        "@type": "ImageObject",
-        "url": "https://sparkroot.de/content/images/size/w1200/2026/03/familyDashboard-03-1.jpg",
-        "width": 1200,
-        "height": 1055
-    },
-    "description": "Kalender, Wetter, Kamera & Fotos zentral im Blick\n\nEin zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch Familienfotos blättert.\n\nDas Ganze läuft auf einem Raspberry Pi mit Home Assistant und wird auf einem Touch-Display angezeigt. In diesem Artikel zeige ich dir Schritt für Schritt, wie du dir so ein Sys",
-    "mainEntityOfPage": "https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/"
-}
-    </script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","author":{"@type":"Person","name":"Daniel K.","url":"https://sparkroot.de/author/daniel/"},"dateModified":"2026-03-22T19:08:23.000Z","datePublished":"2026-03-20T20:51:08.000Z","description":"Kalender, Wetter, Kamera \u0026 Fotos zentral im Blick Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch …","headline":"🏠 Das perfekte Familien-Board für Termine, Wetter \u0026 mehr","image":"https://sparkroot.de/content/images/size/w1200/2026/03/familyDashboard-03-1.jpg","mainEntityOfPage":"https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://sparkroot.de/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png"},"name":"sparkroot.de","url":"https://sparkroot.de/"},"url":"https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/"}</script>
 
-    <meta name="generator" content="Ghost 6.85">
+    <meta name="generator" content="Hugo 0.173.0">
     <link rel="alternate" type="application/rss+xml" title="sparkroot.de" href="https://sparkroot.de/rss/">
-    
-    <script defer src="/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN"></script>
-    <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=cxfuODurji2bBYMs">
-    <style>:root {--ghost-accent-color:#1e2936;}</style>
 
 </head>
 <body class="post-template is-head-left-logo has-cover">
@@ -95,113 +41,92 @@ Das Ganze läuft auf einem Raspberry Pi">
         <div class="gh-head-inner inner">
             <div class="gh-head-brand">
                 <a class="gh-head-logo" href="/">
-                        <img src="/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png" alt="sparkroot.de">
+                    <img src="/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png" alt="sparkroot.de">
                 </a>
-                <button class="gh-burger" aria-label="Main Menu"></button>
+                <button class="gh-burger" aria-label="Menü"></button>
             </div>
 
             <nav class="gh-head-menu">
                 <ul class="nav">
-    <li class="nav-home"><a href="/">Home</a></li>
-    <li class="nav-about"><a href="/about/">About</a></li>
-</ul>
-
+                    <li class="nav-home"><a href="/">Home</a></li>
+                    <li class="nav-about"><a href="/about/">About</a></li>
+                </ul>
             </nav>
 
             <div class="gh-head-actions">
-                        </div>
+                <button class="gh-search gh-icon-btn" aria-label="Diese Website durchsuchen" data-sr-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+</button>
+            </div>
         </div>
     </header>
 
     <div class="site-content">
         
-
-
-
 <main id="site-main" class="site-main">
-<article class="article post ">
+<article class="article post">
 
     <header class="article-header gh-canvas">
-
         <div class="article-tag post-card-tags">
         </div>
 
         <h1 class="article-title">🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr</h1>
 
-
         <div class="article-byline">
         <section class="article-byline-content">
-
             <ul class="author-list instapaper_ignore">
                 <li class="author-list-item">
-                    <a href="/author/daniel/" class="author-avatar author-profile-image" aria-label="Read more of Daniel K."><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="M3.513 18.998C4.749 15.504 8.082 13 12 13s7.251 2.504 8.487 5.998C18.47 21.442 15.417 23 12 23s-6.47-1.558-8.487-4.002zM12 12c2.21 0 4-2.79 4-5s-1.79-4-4-4-4 1.79-4 4 1.79 5 4 5z" fill="#FFF"/></g></svg>
+                    <a href="/author/daniel/" class="author-avatar author-profile-image" aria-label="Mehr von Daniel K."><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="M3.513 18.998C4.749 15.504 8.082 13 12 13s7.251 2.504 8.487 5.998C18.47 21.442 15.417 23 12 23s-6.47-1.558-8.487-4.002zM12 12c2.21 0 4-2.79 4-5s-1.79-4-4-4-4 1.79-4 4 1.79 5 4 5z" fill="#FFF"/></g></svg>
 </a>
                 </li>
             </ul>
-
             <div class="article-byline-meta">
                 <h4 class="author-name"><a href="/author/daniel/">Daniel K.</a></h4>
                 <div class="byline-meta-content">
                     <time class="byline-meta-date" datetime="2026-03-20">20 März 2026</time>
-                        <span class="byline-reading-time"><span class="bull">&bull;</span> 3 Min. Lesezeit</span>
+                    <span class="byline-reading-time"><span class="bull">&bull;</span> 3 Min. Lesezeit</span>
                 </div>
             </div>
-
         </section>
-        <a href="#/share" class="gh-button gh-button-share">Teilen</a>
+        <a href="https://sparkroot.de/familien-dashboard-mit-raspberry-pi-home-assistant/" class="gh-button gh-button-share" data-sr-share>Teilen</a>
         </div>
-
             <figure class="article-image">
-                <img
-                    class="gh-feature-image"
-                    srcset="/content/images/size/w300/2026/03/familyDashboard-03-1.jpg 300w,
-                            /content/images/size/w600/2026/03/familyDashboard-03-1.jpg 600w,
-                            /content/images/size/w1000/2026/03/familyDashboard-03-1.jpg 1000w,
-                            /content/images/size/w2000/2026/03/familyDashboard-03-1.jpg 2000w"
-                    sizes="(min-width: 1400px) 1400px, 92vw"
-                    src="/content/images/size/w2000/2026/03/familyDashboard-03-1.jpg"
-                    alt="🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr"
-                    fetchpriority="high"
-                    loading="eager"
-                />
-            </figure>
+                <img class="gh-feature-image"
+    srcset="/content/images/size/w300/2026/03/familyDashboard-03-1.jpg 300w, /content/images/size/w600/2026/03/familyDashboard-03-1.jpg 600w, /content/images/size/w1000/2026/03/familyDashboard-03-1.jpg 1000w, /content/images/size/w2000/2026/03/familyDashboard-03-1.jpg 2000w"
+    sizes="(min-width: 1400px) 1400px, 92vw"
+    src="/content/images/size/w2000/2026/03/familyDashboard-03-1.jpg"
+    alt="🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr"
+    fetchpriority="high"
+    loading="eager"
+/>
 
+                    <figcaption><span style="white-space: pre-wrap;">Hauptansicht des Family Dashboards</span></figcaption>
+            </figure>
     </header>
 
-    <section class="gh-content gh-canvas">
+    <section class="gh-content gh-canvas" data-pagefind-body>
         <p><strong>Kalender, Wetter, Kamera &amp; Fotos zentral im Blick</strong></p><p>Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch Familienfotos blättert.</p><p>Das Ganze läuft auf einem Raspberry Pi mit Home Assistant und wird auf einem Touch-Display angezeigt. In diesem Artikel zeige ich dir Schritt für Schritt, wie du dir so ein System selbst bauen kannst – auch ohne Vorkenntnisse.</p><hr><h2 id="%F0%9F%92%A1-was-kann-das-dashboard">💡 Was kann das Dashboard?</h2><p>Das Dashboard kombiniert mehrere Funktionen in einer übersichtlichen Ansicht:</p><ul><li>📅 <strong>Google Wochenkalender</strong> für alle Termine der Familie</li><li>🌤️ <strong>Wetteranzeige</strong> für den aktuellen Tag</li><li>📷 <strong>Livebild einer/mehrerer Webcam(s)</strong> (z. B. Haustür oder Garten)</li><li>🖼️ <strong>Diashow mit Familienfotos</strong></li><li>🚶 <strong>Automatisches Einschalten bei Bewegung</strong> (Energiesparen!)</li></ul><p>👉 Auf den Fotos (siehe Galerie) erkennst du die Hauptansicht mit Wochenplaner sowie den verbauten PIR-Bewegungsmelder.</p><hr><h2 id="%F0%9F%A7%B0-ben%C3%B6tigte-komponenten">🧰 Benötigte Komponenten</h2><p>Für das Projekt brauchst du folgende Hardware:</p><ul><li><strong>Bewegungsmelder (PIR)</strong> – ca. 5 €<br><a href="https://s.click.aliexpress.com/e/_c3GuGpFp?ref=sparkroot.de" rel="noopener">https://s.click.aliexpress.com/e/_c3GuGpFp</a></li><li><strong>18,5" Touch Display</strong> – ca. 160 €<br><a href="https://s.click.aliexpress.com/e/_c367IIYr?ref=sparkroot.de" rel="noopener">https://s.click.aliexpress.com/e/_c367IIYr</a></li><li><strong>Raspberry Pi Bundle</strong> – ca. 80 €<br><a href="https://s.click.aliexpress.com/e/_c2zn8X6r?ref=sparkroot.de" rel="noopener">https://s.click.aliexpress.com/e/_c2zn8X6r</a></li></ul><p>💰 <strong>Gesamtkosten: ca. 245 €</strong></p><p>Das ist nicht super günstig – aber du bekommst ein sehr flexibles und erweiterbares System. Der größte Stromverbrauch kommt vom Display. Durch den Bewegungsmelder läuft es aber nur, wenn es wirklich gebraucht wird.</p><hr><h2 id="%F0%9F%94%8C-aufbau-verkabelung">🔌 Aufbau &amp; Verkabelung</h2><p>Der Aufbau ist relativ simpel:</p><ul><li>Display per <strong>HDMI</strong> mit dem Raspberry Pi verbinden</li><li>Touchfunktion über <strong>USB</strong> anschließen</li><li>Raspberry Pi mit Strom versorgen</li></ul><h3 id="bewegungsmelder-an-computer-anschlie%C3%9Fen">Bewegungsmelder an Computer anschließen</h3><p>Der Raspberry Pi besitzt sogenannte <strong>GPIO-Pins</strong> (General Purpose Input/Output). Eine gute Übersicht der GPIOs findest du hier:<br><a href="https://blog.berrybase.de/raspberry-pi-gpio-dein-leitfaden-zu-pins/?ref=sparkroot.de" rel="noopener">https://blog.berrybase.de/raspberry-pi-gpio-dein-leitfaden-zu-pins/</a></p><p>Anschluss des Bewegungsmelders zum Einschalten des Bildschirms:</p><ul><li><strong>VCC → 3,3V</strong></li><li><strong>GND → Pin 6 (GND)</strong></li><li><strong>OUT → z. B. Pin 11 (GPIO17)</strong></li></ul><hr><h2 id="%F0%9F%A7%A0-software-home-assistant-installieren">🧠 Software: Home Assistant installieren</h2><p>Auf dem Raspberry Pi wird <strong>Home Assistant</strong> installiert – die Zentrale deines Smart Homes.</p><p>👉 Offizielle Anleitung:<br><a href="https://www.home-assistant.io/installation/raspberrypi-other?ref=sparkroot.de" rel="noopener">https://www.home-assistant.io/installation/raspberrypi-other</a></p><p>Home Assistant bietet unzählige Möglichkeiten, aber wir konzentrieren uns auf das Dashboard.</p><hr><h2 id="%F0%9F%A7%A9-wichtige-add-ons-erweiterungen">🧩 Wichtige Add-ons &amp; Erweiterungen</h2><p>Für das Familien-Dashboard habe ich folgende Erweiterungen für HomeAssistant genutzt:</p><ul><li><strong>Kiosk Mode</strong><br>→ Vollbildmodus ohne Menüleisten (perfekt für Wanddisplays)</li><li><strong>Week Planner Card</strong><br>→ Schöne Wochenansicht für den Kalender</li><li><strong>Advanced Camera Card</strong><br>→ Integration und Steuerung von Webcams, in meinem Fall der Reolink Webcam</li><li><strong>Browser Mod</strong><br>→ Wechselt automatisch zur Dashboard-Ansicht bei Bewegung</li><li><strong>Atomic Calendar</strong><br>→ Zeigt Countdown zu Ereignissen (z. B. Ferien)</li></ul><hr><h2 id="%F0%9F%96%A5%EF%B8%8F-dashboard-einrichten">🖥️ Dashboard einrichten</h2><p>Das Dashboard wird in Home Assistant individuell erstellt.</p><p>Typischer Aufbau:</p><ol><li><strong>Kalender (zentral)</strong></li><li><strong>Wetteranzeige (oben oder Seite)</strong></li><li><strong>Webcam-Livebild</strong></li><li><strong>Fotodiashow im Hintergrund oder als Widget</strong></li></ol><p>💡 Tipp: Halte die Oberfläche bewusst simpel – das Dashboard soll im Vorbeigehen erfassbar sein.</p><hr><h2 id="%E2%9A%A1-automatisches-einund-ausschalten">⚡ Automatisches Ein- und Ausschalten</h2><p>Damit das System energieeffizient läuft:</p><ul><li>Der <strong>Bewegungsmelder erkennt Aktivität</strong></li><li>Ein Skript aktiviert den Bildschirm</li><li>Nach einer bestimmten Zeit ohne Bewegung schaltet sich das Display wieder aus</li></ul><p>Das sorgt dafür, dass der Bildschirm nicht dauerhaft läuft – der größte Stromfresser wird so optimiert.</p><p>👉 Mein fertiges PIR-Skript inkl. Anleitung findest du im Downloadbereich (siehe Anhang).</p><hr><h2 id="%F0%9F%96%BC%EF%B8%8F-fotos-eindr%C3%BCcke">🖼️ Fotos &amp; Eindrücke</h2><ul><li>Die <strong>Hauptansicht mit</strong><ul><li><strong>Wochenplaner, Wetter, Kamera, TODO-Liste</strong></li></ul></li><li>An der Seite der verbaute Bewegungsmelder</li></ul><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/content/images/2026/03/image-1.png" class="kg-image" alt="" loading="lazy" width="2000" height="1500" srcset="/content/images/size/w600/2026/03/image-1.png 600w, /content/images/size/w1000/2026/03/image-1.png 1000w, /content/images/size/w1600/2026/03/image-1.png 1600w, /content/images/size/w2400/2026/03/image-1.png 2400w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Hauptansicht des Family Dashboards</span></figcaption></figure><p>Ansicht digitaler Fotorahmen</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/content/images/2026/03/image-3.png" class="kg-image" alt="" loading="lazy" width="2000" height="1262" srcset="/content/images/size/w600/2026/03/image-3.png 600w, /content/images/size/w1000/2026/03/image-3.png 1000w, /content/images/size/w1600/2026/03/image-3.png 1600w, /content/images/size/w2400/2026/03/image-3.png 2400w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Diashow Ansicht auf Dashbaord</span></figcaption></figure><p></p><hr><h2 id="%F0%9F%9A%80-erweiterungsm%C3%B6glichkeiten">🚀 Erweiterungsmöglichkeiten</h2><p>Das System ist extrem flexibel. Du kannst später ergänzen:</p><ul><li>Spotify- oder Radio-Steuerung</li><li>Smart-Home-Steuerung (Licht, Heizung etc.)</li><li>Familien-ToDo-Listen</li><li>Schul- oder Essenspläne</li><li>Sprachsteuerung</li></ul><hr><h2 id="%F0%9F%93%8E-anhang-f%C3%BCr-fortgeschrittene">📎 Anhang (für Fortgeschrittene)</h2><p>Hier kannst du tiefer einsteigen, Download nach kostenloser Anmeldung</p><ul><li>🔧 PIR-Skript zur Bewegungserkennung</li><li>⚙️ GPIO-Konfiguration im Detail</li><li>🧠 Automationen in Home Assistant</li></ul><!--members-only--><div class="kg-card kg-file-card"><a class="kg-file-card-container" href="/content/files/2026/03/PIR_RaspberryPi_Setup_FINAL_v2-1.docx" title="Download" download=""><div class="kg-file-card-contents"><div class="kg-file-card-title">PIR_RaspberryPi_Setup_FINAL_v2</div><div class="kg-file-card-caption"></div><div class="kg-file-card-metadata"><div class="kg-file-card-filename">PIR_RaspberryPi_Setup_FINAL_v2.docx</div><div class="kg-file-card-filesize">8 KB</div></div></div><div class="kg-file-card-icon"><svg viewBox="0 0 24 24"><defs><style>.a{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5px;}</style></defs><title>download-circle</title><polyline class="a" points="8.25 14.25 12 18 15.75 14.25"></polyline><line class="a" x1="12" y1="6.75" x2="12" y2="18"></line><circle class="a" cx="12" cy="12" r="11.25"></circle></svg></div></a></div>
-    </section>
 
+    </section>
 
 </article>
 </main>
 
-
-
-
             <aside class="read-more-wrap outer">
                 <div class="read-more inner">
-                        
-<article class="post-card post">
+                    <article class="post-card post tag-3d-druck tag-haushalt">
 
     <a class="post-card-image-link" href="/ersatzdeckel-fur-die-leonardo-glasflasche-warum-m40x3-nicht-dicht-wird/">
-
         <img class="post-card-image"
-            srcset="/content/images/size/w300/2026/11/leonardo-deckel-cover.webp 300w,
-                    /content/images/size/w600/2026/11/leonardo-deckel-cover.webp 600w,
-                    /content/images/size/w1000/2026/11/leonardo-deckel-cover.webp 1000w,
-                    /content/images/size/w2000/2026/11/leonardo-deckel-cover.webp 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2026/11/leonardo-deckel-cover.webp"
-            alt="3D-gedruckter Ersatzdeckel mit Öse auf einer Leonardo-Glasflasche"
-            loading="lazy"
-        />
-
+    srcset="/content/images/size/w300/2026/11/leonardo-deckel-cover.webp 300w, /content/images/size/w600/2026/11/leonardo-deckel-cover.webp 600w, /content/images/size/w1000/2026/11/leonardo-deckel-cover.webp 1000w, /content/images/size/w2000/2026/11/leonardo-deckel-cover.webp 2000w"
+    sizes="(max-width: 1000px) 400px, 800px"
+    src="/content/images/size/w600/2026/11/leonardo-deckel-cover.webp"
+    alt="3D-gedruckter Ersatzdeckel mit Öse auf einer Leonardo-Glasflasche"
+    loading="lazy"
+/>
 
     </a>
 
     <div class="post-card-content">
-
         <a class="post-card-content-link" href="/ersatzdeckel-fur-die-leonardo-glasflasche-warum-m40x3-nicht-dicht-wird/">
             <header class="post-card-header">
                 <div class="post-card-tags">
@@ -212,36 +137,27 @@ Das Ganze läuft auf einem Raspberry Pi">
             </header>
                 <div class="post-card-excerpt">Ein Ersatzdeckel aus dem 3D-Drucker war undicht. Der Grund: falsches Gewinde. So habe ich nachgemessen und einen dichten Deckel konstruiert, Download auf MakerWorld inklusive.</div>
         </a>
-
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-11-02">02 Nov. 2026</time>
-                <span class="post-card-meta-length">2 Min. Lesezeit</span>
+            <span class="post-card-meta-length">2 Min. Lesezeit</span>
         </footer>
-
     </div>
-
 </article>
-                        
-<article class="post-card post">
+
+                    <article class="post-card post tag-goodwe tag-evcc">
 
     <a class="post-card-image-link" href="/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/">
-
         <img class="post-card-image"
-            srcset="/content/images/size/w300/2026/09/PXL_20260903_205841782.jpg 300w,
-                    /content/images/size/w600/2026/09/PXL_20260903_205841782.jpg 600w,
-                    /content/images/size/w1000/2026/09/PXL_20260903_205841782.jpg 1000w,
-                    /content/images/size/w2000/2026/09/PXL_20260903_205841782.jpg 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2026/09/PXL_20260903_205841782.jpg"
-            alt="GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter"
-            loading="lazy"
-        />
-
+    srcset="/content/images/size/w300/2026/09/PXL_20260903_205841782.jpg 300w, /content/images/size/w600/2026/09/PXL_20260903_205841782.jpg 600w, /content/images/size/w1000/2026/09/PXL_20260903_205841782.jpg 1000w, /content/images/size/w2000/2026/09/PXL_20260903_205841782.jpg 2000w"
+    sizes="(max-width: 1000px) 400px, 800px"
+    src="/content/images/size/w600/2026/09/PXL_20260903_205841782.jpg"
+    alt="GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter"
+    loading="lazy"
+/>
 
     </a>
 
     <div class="post-card-content">
-
         <a class="post-card-content-link" href="/goodwe-gw5048d-es-evcc-rs485-aa55-pv-ueberschussladen/">
             <header class="post-card-header">
                 <div class="post-card-tags">
@@ -252,36 +168,27 @@ Das Ganze läuft auf einem Raspberry Pi">
             </header>
                 <div class="post-card-excerpt">GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.</div>
         </a>
-
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-09-03">03 Sep. 2026</time>
-                <span class="post-card-meta-length">7 Min. Lesezeit</span>
+            <span class="post-card-meta-length">7 Min. Lesezeit</span>
         </footer>
-
     </div>
-
 </article>
-                        
-<article class="post-card post">
+
+                    <article class="post-card post">
 
     <a class="post-card-image-link" href="/diy-arduino-metalldetektor-eigene-platine-150mm-coil-31-turns-wickelhilfe-step/">
-
         <img class="post-card-image"
-            srcset="/content/images/size/w300/2026/02/20250225-Arduino-Metal-Detector-1.png 300w,
-                    /content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png 600w,
-                    /content/images/size/w1000/2026/02/20250225-Arduino-Metal-Detector-1.png 1000w,
-                    /content/images/size/w2000/2026/02/20250225-Arduino-Metal-Detector-1.png 2000w"
-            sizes="(max-width: 1000px) 400px, 800px"
-            src="/content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png"
-            alt="DIY Metalldetektor"
-            loading="lazy"
-        />
-
+    srcset="/content/images/size/w300/2026/02/20250225-Arduino-Metal-Detector-1.png 300w, /content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png 600w, /content/images/size/w1000/2026/02/20250225-Arduino-Metal-Detector-1.png 1000w, /content/images/size/w2000/2026/02/20250225-Arduino-Metal-Detector-1.png 2000w"
+    sizes="(max-width: 1000px) 400px, 800px"
+    src="/content/images/size/w600/2026/02/20250225-Arduino-Metal-Detector-1.png"
+    alt="DIY Metalldetektor"
+    loading="lazy"
+/>
 
     </a>
 
     <div class="post-card-content">
-
         <a class="post-card-content-link" href="/diy-arduino-metalldetektor-eigene-platine-150mm-coil-31-turns-wickelhilfe-step/">
             <header class="post-card-header">
                 <div class="post-card-tags">
@@ -296,18 +203,15 @@ Als Basis/Idee diente mir ein einfacher Ansatz mit LC-Oszillator und Arduino-Aus
 
 Der</div>
         </a>
-
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-02-28">28 Feb. 2026</time>
-                <span class="post-card-meta-length">2 Min. Lesezeit</span>
+            <span class="post-card-meta-length">2 Min. Lesezeit</span>
         </footer>
-
     </div>
-
 </article>
+
                 </div>
             </aside>
-
 
 
     </div>
@@ -316,27 +220,19 @@ Der</div>
         <div class="inner">
             <section class="copyright"><a href="/">sparkroot.de</a> &copy; 2026</section>
             <div class="site-footer-center">
-                <div class="site-footer-social-links">
-                        <a href="https://x.com/ghost" target="_blank" rel="noopener" aria-label="X">
-<svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18.2439 2.25H21.5519L14.3249 10.51L22.8269 21.75H16.1699L10.9559 14.933L4.98991 21.75H1.67991L9.40991 12.915L1.25391 2.25H8.07991L12.7929 8.481L18.2439 2.25ZM17.0829 19.77H18.9159L7.08391 4.126H5.11691L17.0829 19.77Z" fill="currentColor"/>
-</svg>                        </a>
-                        <a href="https://www.facebook.com/ghost" target="_blank" rel="noopener" aria-label="Facebook">
-<svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor"><path d="M23.9981 11.9991C23.9981 5.37216 18.626 0 11.9991 0C5.37216 0 0 5.37216 0 11.9991C0 17.9882 4.38789 22.9522 10.1242 23.8524V15.4676H7.07758V11.9991H10.1242V9.35553C10.1242 6.34826 11.9156 4.68714 14.6564 4.68714C15.9692 4.68714 17.3424 4.92149 17.3424 4.92149V7.87439H15.8294C14.3388 7.87439 13.8739 8.79933 13.8739 9.74824V11.9991H17.2018L16.6698 15.4676H13.8739V23.8524C19.6103 22.9522 23.9981 17.9882 23.9981 11.9991Z"/></svg>                        </a>
-                </div>
                 <nav class="site-footer-nav">
                     <ul class="nav">
-    </ul>
-
+                        <li class="nav-rss"><a href="/rss/">RSS</a></li>
+                    </ul>
                 </nav>
             </div>
-            <div class="gh-powered-by"><a href="https://ghost.org/" target="_blank" rel="noopener">Erstellt mit Ghost</a></div>
+            <div class="gh-powered-by"><a href="https://gohugo.io/" target="_blank" rel="noopener">Erstellt mit Hugo</a></div>
         </div>
     </footer>
 
 </div>
 
-    <div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
     <div class="pswp__bg"></div>
 
     <div class="pswp__scroll-wrap">
@@ -377,9 +273,19 @@ Der</div>
         </div>
     </div>
 </div>
-<script src="/assets/built/casper.js?v=Wk5PDoc8JwHVIPbN" defer></script>
 
 
+<div class="sr-search-overlay" id="sr-search-overlay" hidden>
+    <div class="sr-search-box" role="dialog" aria-modal="true" aria-label="Suche">
+        <button class="sr-search-close" type="button" aria-label="Suche schließen">&times;</button>
+        <div id="sr-search"></div>
+    </div>
+</div>
 
+<script src="/assets/built/casper.js" defer></script>
+<script src="/public/cards.min.js" defer></script>
+<script src="/js/sparkroot.js" defer></script>
+
+<script data-goatcounter="https://stats.sparkroot.de/count" async src="/js/count.js"></script>
 </body>
 </html>

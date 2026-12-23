@@ -1,0 +1,11 @@
+/* Ergänzungen zu Casper für die statische Seite (Suche, YouTube, Teilen) */
+.sr-search-overlay{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;overflow-y:auto}
+.sr-search-overlay[hidden]{display:none}
+.sr-search-box{position:relative;width:100%;max-width:680px;background:#fff;border-radius:8px;padding:48px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.sr-search-close{position:absolute;top:8px;right:12px;border:0;background:none;font-size:2.8rem;line-height:1;cursor:pointer;color:#555}
+.sr-search-box{--pagefind-ui-scale:.9;--pagefind-ui-primary:var(--ghost-accent-color);--pagefind-ui-font:inherit}
+.sr-youtube .sr-youtube-consent{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;aspect-ratio:16/9;border:0;border-radius:6px;cursor:pointer;background:#111 center/cover no-repeat;color:#fff;font:inherit}
+.sr-youtube .sr-youtube-consent::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35);border-radius:6px}
+.sr-youtube-play{position:relative;display:flex;align-items:center;justify-content:center;width:72px;height:50px;border-radius:12px;background:#e00;font-size:2.2rem}
+.sr-youtube-note{position:relative;font-size:1.4rem;padding:0 16px;text-align:center;text-shadow:0 1px 3px #000}
+.sr-youtube iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
