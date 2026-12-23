@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="auto-color">
 <head>
 <title>GoodWe GW5048D-ES mit evcc: RS485, Modbus RTU und PV-Überschussladen ohne zusätzlichen Smart Meter</title>
     <meta charset="utf-8" />
@@ -8,7 +8,7 @@
     <link rel="preload" as="style" href="/assets/built/screen.css?v=07e71c2594" />
     <link rel="stylesheet" type="text/css" href="/assets/built/screen.css?v=07e71c2594" />
     <link rel="stylesheet" type="text/css" href="/public/cards.min.css?v=e692910219" />
-    <link rel="stylesheet" type="text/css" href="/css/sparkroot.css?v=42ae3248a7" />
+    <link rel="stylesheet" type="text/css" href="/css/sparkroot.css?v=a78e3ac9ba" />
     <style>:root {--ghost-accent-color:#1e2936;}</style>
 
     <meta name="description" content="GoodWe GW5048D-ES über RS485 mit evcc verbinden: AA55-Protokoll auslesen, Grid Power, PV, Batterie und SOC per MQTT übertragen und für PV-Überschussladen nutzen.">
@@ -36,7 +36,7 @@
     <link rel="alternate" type="application/rss+xml" title="sparkroot.de" href="https://sparkroot.de/rss/">
 
 </head>
-<body class="post-template tag-goodwe tag-evcc is-head-left-logo has-cover">
+<body class="post-template tag-goodwe tag-evcc is-head-left-logo has-cover has-sans-body">
 <div class="viewport">
 
     <header id="gh-head" class="gh-head outer">
@@ -45,13 +45,15 @@
                 <a class="gh-head-logo" href="/">
                     <img src="/content/images/2026/02/ChatGPT-Image-27.-Feb.-2026--22_25_41_invert-2.png" alt="sparkroot.de">
                 </a>
+                <button class="gh-search gh-icon-btn" aria-label="Diese Website durchsuchen" data-sr-search><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+</button>
                 <button class="gh-burger" aria-label="Menü"></button>
             </div>
 
             <nav class="gh-head-menu">
                 <ul class="nav">
-                    <li class="nav-home"><a href="/">Home</a></li>
-                    <li class="nav-about"><a href="/about/">About</a></li>
+                    <li class="nav-home"><a href="/">Start</a></li>
+                    <li class="nav-about"><a href="/about/">Über</a></li>
                 </ul>
             </nav>
 
@@ -81,8 +83,9 @@
         <section class="article-byline-content">
             <ul class="author-list instapaper_ignore">
                 <li class="author-list-item">
-                    <a href="/author/daniel/" class="author-avatar author-profile-image" aria-label="Mehr von Daniel K."><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd"><path d="M3.513 18.998C4.749 15.504 8.082 13 12 13s7.251 2.504 8.487 5.998C18.47 21.442 15.417 23 12 23s-6.47-1.558-8.487-4.002zM12 12c2.21 0 4-2.79 4-5s-1.79-4-4-4-4 1.79-4 4 1.79 5 4 5z" fill="#FFF"/></g></svg>
-</a>
+                    <a href="/author/daniel/" class="author-avatar" aria-label="Mehr von Daniel K.">
+                        <img class="author-profile-image" src="/content/images/size/w256h256/2026/02/ChatGPT-Image-28.-Feb.-2026--21_39_58.png" alt="Daniel K." loading="eager" />
+                    </a>
                 </li>
             </ul>
             <div class="article-byline-meta">
@@ -110,7 +113,7 @@
     </header>
 
     <section class="gh-content gh-canvas" data-pagefind-body>
-        <p><strong>Update 12.10.2026:</strong> Die Batterieleistung in Register <code>0x0547</code> hat bei meinem Gerät entgegen der Protokollbeschreibung kein Vorzeichen. Was das bedeutet und wie ich es löse, steht im Abschnitt „Batterieleistung: Vorsicht beim Vorzeichen“.</p><h2 id="einleitung">Einleitung</h2><p>Ich wollte meinen <strong>GoodWe GW5048D-ES</strong> mit [evcc] verbinden, um die Messwerte des Wechselrichters lokal für Energiemanagement und später auch für PV-Überschussladen verwenden zu können.</p><p>Dabei bin ich zunächst über die üblichen GoodWe-Modbus-Register gestolpert: Der Wechselrichter antwortete zwar grundsätzlich auf Modbus-Anfragen, aber die Registerbereiche, die von der üblichen <code>goodwe-hybrid</code>-Integration verwendet werden, passten bei meinem Gerät nicht.</p><p>Nach einigen Tests ergab sich schließlich ein deutlich besseres Bild:</p><p><strong>Der GW5048D-ES kann lokal über RS485 und Modbus RTU ausgelesen werden.</strong></p><p>Zusätzlich funktioniert bei diesem Gerät auch das GoodWe-interne <strong>AA55-Protokoll</strong>. Für die aktuelle Lösung ist Modbus RTU allerdings der deutlich interessantere Weg, weil GoodWe dafür einen eigenen ES-Registerbereich dokumentiert.</p><p>Getestet wurde das Ganze mit:</p><ul><li>GoodWe <strong>GW5048D-ES</strong></li><li>Firmware <strong>2121C</strong></li><li>RS485</li><li>Slave-ID <strong>247</strong></li><li><strong>9600 Baud, 8N1</strong></li><li>USB-RS485-Adapter unter Windows</li><li>evcc <strong>0.315.0</strong></li><li>MQTT als Schnittstelle zwischen eigener Bridge und evcc</li></ul><p>Die Kommunikation erfolgt dabei bewusst <strong>lokal</strong>. Ich verwende für die Messwerterfassung weder WLAN noch SEMS-Cloud.</p><hr><h2 id="warum-nicht-einfach-goodwe-hybrid-in-evcc">Warum nicht einfach <code>goodwe-hybrid</code> in evcc?</h2><p>Mein erster Versuch war die normale GoodWe-Hybrid-Konfiguration in evcc.</p><p>Das Ergebnis war ernüchternd: Einige Register konnten gelesen werden, andere nicht.</p><p>Unter anderem führten Abfragen in Bereichen wie <code>37000</code> oder <code>475xx</code> zu Modbus-Fehlern wie:</p><pre><code class="language-text">modbus: exception '2' (illegal data address)
+        <p><strong>Update 12.10.2026:</strong> Die Batterieleistung in Register <code>0x0547</code> hat bei meinem Gerät entgegen der Protokollbeschreibung kein Vorzeichen. Was das bedeutet und wie ich es löse, steht im Abschnitt „Batterieleistung: Vorsicht beim Vorzeichen“.</p><h2 id="einleitung">Einleitung</h2><p>Ich wollte meinen <strong>GoodWe GW5048D-ES</strong> mit <a href="https://evcc.io/">evcc</a> verbinden, um die Messwerte des Wechselrichters lokal für Energiemanagement und später auch für PV-Überschussladen verwenden zu können.</p><p>Dabei bin ich zunächst über die üblichen GoodWe-Modbus-Register gestolpert: Der Wechselrichter antwortete zwar grundsätzlich auf Modbus-Anfragen, aber die Registerbereiche, die von der üblichen <code>goodwe-hybrid</code>-Integration verwendet werden, passten bei meinem Gerät nicht.</p><p>Nach einigen Tests ergab sich schließlich ein deutlich besseres Bild:</p><p><strong>Der GW5048D-ES kann lokal über RS485 und Modbus RTU ausgelesen werden.</strong></p><p>Zusätzlich funktioniert bei diesem Gerät auch das GoodWe-interne <strong>AA55-Protokoll</strong>. Für die aktuelle Lösung ist Modbus RTU allerdings der deutlich interessantere Weg, weil GoodWe dafür einen eigenen ES-Registerbereich dokumentiert.</p><p>Getestet wurde das Ganze mit:</p><ul><li>GoodWe <strong>GW5048D-ES</strong></li><li>Firmware <strong>2121C</strong></li><li>RS485</li><li>Slave-ID <strong>247</strong></li><li><strong>9600 Baud, 8N1</strong></li><li>USB-RS485-Adapter unter Windows</li><li>evcc <strong>0.315.0</strong></li><li>MQTT als Schnittstelle zwischen eigener Bridge und evcc</li></ul><p>Die Kommunikation erfolgt dabei bewusst <strong>lokal</strong>. Ich verwende für die Messwerterfassung weder WLAN noch SEMS-Cloud.</p><hr><h2 id="warum-nicht-einfach-goodwe-hybrid-in-evcc">Warum nicht einfach <code>goodwe-hybrid</code> in evcc?</h2><p>Mein erster Versuch war die normale GoodWe-Hybrid-Konfiguration in evcc.</p><p>Das Ergebnis war ernüchternd: Einige Register konnten gelesen werden, andere nicht.</p><p>Unter anderem führten Abfragen in Bereichen wie <code>37000</code> oder <code>475xx</code> zu Modbus-Fehlern wie:</p><pre><code class="language-text">modbus: exception '2' (illegal data address)
 </code></pre><p>Damit war klar, dass die verwendete Registerzuordnung nicht zu meinem GW5048D-ES passte.</p><p>Das ist wichtig: Das bedeutet nicht, dass Modbus am Wechselrichter nicht funktioniert. Es bedeutet lediglich, dass <strong>die abgefragten Register für dieses Gerät bzw. diese Plattform nicht die richtigen sind</strong>.</p><hr><h1 id="rs485-anschluss-am-goodwe">RS485-Anschluss am GoodWe</h1><p>Am unteren Bereich des Wechselrichters befindet sich hinter einer Abdeckung mit der Beschriftung <strong>RS485</strong> eine RJ45-Buchse.</p><p>Ich habe dafür ein normales Netzwerkkabel verwendet, dieses aufgetrennt und zwei Adern auf meinen USB-RS485-Adapter geführt.</p><p>Bei meinem getesteten GW5048D-ES funktionieren:</p><ul><li>RJ45 Pin 1 → Orange/Weiß</li><li>RJ45 Pin 2 → Orange</li></ul><figure class="kg-card kg-image-card"><img src="/content/images/2026/09/image-3.png" class="kg-image" alt="" loading="lazy" width="1818" height="575" srcset="/content/images/size/w600/2026/09/image-3.png 600w, /content/images/size/w1000/2026/09/image-3.png 1000w, /content/images/size/w1600/2026/09/image-3.png 1600w, /content/images/2026/09/image-3.png 1818w" sizes="(min-width: 720px) 720px"></figure><p>Diese Zuordnung bezieht sich ausdrücklich auf <strong>meinen getesteten GW5048D-ES</strong>. Ich würde sie nicht pauschal auf andere GoodWe-Modelle oder andere Kommunikationsbuchsen übertragen.</p><p>Als USB-RS485-Adapter kommt ein <strong>Waveshare Industrial USB to RS485</strong> zum Einsatz.</p><p>Die Verbindung läuft mit:</p><pre><code class="language-text">9600 Baud
 8 Datenbits
 keine Parität
@@ -278,7 +281,7 @@ Wechselrichtertemperatur
     </div>
 </article>
 
-                    <article class="post-card post">
+                    <article class="post-card post tag-home-assistant tag-raspberry-pi">
 
     <a class="post-card-image-link" href="/familien-dashboard-mit-raspberry-pi-home-assistant/">
         <img class="post-card-image"
@@ -300,11 +303,7 @@ Wechselrichtertemperatur
                     🏠 Das perfekte Familien-Board für Termine, Wetter &amp; mehr
                 </h2>
             </header>
-                <div class="post-card-excerpt">Kalender, Wetter, Kamera &amp; Fotos zentral im Blick
-
-Ein zentraler Ort für alle wichtigen Familieninfos – genau das war mein Ziel. Herausgekommen ist ein smartes Familien-Dashboard, das den aktuellen Wochenkalender anzeigt, das Wetter einblendet, ein Livebild der Webcam liefert und automatisch durch Familienfotos blättert.
-
-Das Ganze läuft auf einem Raspberry</div>
+                <div class="post-card-excerpt">Ein Familien-Dashboard mit Raspberry Pi und Home Assistant: Wochenkalender, Wetter, Webcam und Familienfotos auf einem Touch-Display, das sich per Bewegungsmelder nur bei Bedarf einschaltet.</div>
         </a>
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-03-20">20 März 2026</time>
@@ -313,7 +312,7 @@ Das Ganze läuft auf einem Raspberry</div>
     </div>
 </article>
 
-                    <article class="post-card post">
+                    <article class="post-card post tag-elektronik tag-3d-druck">
 
     <a class="post-card-image-link" href="/diy-arduino-metalldetektor-eigene-platine-150mm-coil-31-turns-wickelhilfe-step/">
         <img class="post-card-image"
@@ -335,11 +334,7 @@ Das Ganze läuft auf einem Raspberry</div>
                     DIY Metalldetektor
                 </h2>
             </header>
-                <div class="post-card-excerpt">Ich wollte einen einfachen Arduino-Metalldetektor bauen, der sich gut nachbauen lässt – ohne High-End-Discrimination, sondern als sauberes DIY-Projekt mit nachvollziehbarer Elektronik.
-
-Als Basis/Idee diente mir ein einfacher Ansatz mit LC-Oszillator und Arduino-Auswertung (https://siliconjunction.top/2019/02/14/a-simple-arduino-metal-detector/).
-
-Der</div>
+                <div class="post-card-excerpt">Ein einfacher Arduino-Metalldetektor zum Nachbauen: eigene Steckplatine für den Arduino Nano mit LEDs und Buzzer, dazu eine 150-mm-Suchspule mit 31 Windungen und Wickelhilfe aus dem 3D-Drucker.</div>
         </a>
         <footer class="post-card-meta">
             <time class="post-card-meta-date" datetime="2026-02-28">28 Feb. 2026</time>

@@ -19,3 +19,49 @@
         padding-bottom: 6vmin;
     }
 }
+
+/* Dunkelmodus (Casper: html.auto-color + Systemeinstellung) für die eigenen Elemente */
+@media (prefers-color-scheme: dark) {
+    html.auto-color .sr-search-box {
+        background: #191b1f;
+        color: rgba(255,255,255,.85);
+        box-shadow: 0 10px 40px rgba(0,0,0,.6);
+        --pagefind-ui-background: #191b1f;
+        --pagefind-ui-text: rgba(255,255,255,.85);
+        --pagefind-ui-border: #3a3d43;
+        --pagefind-ui-tag: #2b2e33;
+        --pagefind-ui-primary: #e9edf2;
+    }
+    html.auto-color .sr-search-close { color: rgba(255,255,255,.7); }
+}
+
+/* --- Nach optischer Prüfung (23.12.2026) --- */
+
+/* Hell: graue Nebentexte (Datum, Lesezeit, Tags) kontrastreicher (vorher #979797 = 2,9:1).
+   Nur im hellen Modus: Casper nutzt dieselbe Variable auch im Dunkelmodus, dort ist #979797 richtig. */
+@media not all and (prefers-color-scheme: dark) {
+    :root { --color-secondary-text: #6e6e6e; }
+}
+
+/* Tabellen auf breiten Bildschirmen ohne Caspers grauen Scroll-Schatten (auf dem Handy bleibt er als Scroll-Hinweis) */
+@media (min-width: 768px) {
+    .gh-content table:not(.gist table) { background: none; }
+}
+
+@media (prefers-color-scheme: dark) {
+    /* 404: Link war unsichtbar (dunkel auf dunkel) */
+    html.auto-color .error-link { color: #fff; text-decoration: underline; }
+    /* Download-Karten (Ghost cards.min.css setzt fest weiß) */
+    html.auto-color .kg-file-card a.kg-file-card-container {
+        background: #1d2024; color: rgba(255,255,255,.85); border-color: rgba(255,255,255,.12);
+    }
+    html.auto-color .kg-file-card a.kg-file-card-container:hover { border-color: rgba(255,255,255,.25); }
+    html.auto-color .kg-file-card-icon svg { color: #e9edf2; }
+    /* Zitat-Balken (Akzentfarbe ist fast so dunkel wie der Hintergrund) */
+    html.auto-color .gh-content > blockquote:not([class])::before { background: rgba(255,255,255,.35); }
+    /* Autorenbild vom dunklen Hintergrund absetzen */
+    html.auto-color .author-avatar { border-color: rgba(255,255,255,.15); }
+    html.auto-color .author-profile-pic { box-shadow: 0 0 0 2px rgba(255,255,255,.15); }
+    /* Treffer-Markierung in der Suche weniger grell */
+    html.auto-color .sr-search-box mark { background: #5c5310; color: #fff; }
+}
