@@ -9,3 +9,13 @@
 .sr-youtube-play{position:relative;display:flex;align-items:center;justify-content:center;width:72px;height:50px;border-radius:12px;background:#e00;font-size:2.2rem}
 .sr-youtube-note{position:relative;font-size:1.4rem;padding:0 16px;text-align:center;text-shadow:0 1px 3px #000}
 .sr-youtube iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:6px}
+
+/* Titelbereich der Startseite niedriger als bei Casper (dort min. 560px + 19vmin oben/unten).
+   Gewünscht von Daniel am 23.12.2026: oben war es "riesig" (Windows 125 % -> ~700px). Handy unverändert. */
+@media (min-width: 768px) {
+    .has-cover .site-header-content {
+        min-height: clamp(360px, 50vh, 480px);
+        padding-top: calc(6vmin + 88px);
+        padding-bottom: 6vmin;
+    }
+}
